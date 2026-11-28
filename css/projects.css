@@ -1,0 +1,410 @@
+
+:root{
+    font-family: "Space Grotesk", sans-serif;
+}
+* , *::before , *::after {
+  margin : 0;
+  padding : 0;
+  border : 0;
+  box-sizing : border-box;
+  vertical-align : baseline;
+}
+*::before , *::after {
+  display : block;
+}
+img , picture , video , iframe , figure , canvas {
+  max-width : 100%;
+  display : block;
+  width : 100%;
+  height : initial;
+  object-fit : cover;
+  object-position : center center;
+}
+a {
+  display : block;
+  text-decoration : none;
+  color : inherit;
+  font :  inherit;
+}
+p a {
+  display : inline;
+}
+li , menu, summary {
+  list-style-type : none;
+}
+ol {
+  counter-reset : revert;
+}
+h1 , h2 , h3 , h4 , h5 , h6 , p , span , a , strong , blockquote , i , b , u , em , pre , code , mark , del {
+  font :  inherit;
+  line-height :  1em;
+  text-decoration :  none;
+  color : inherit;
+  overflow-wrap : break-word;
+  text-wrap : pretty;
+}
+mark {
+  background-color : transparent;
+}
+blockquote::before , blockquote::after , q::before , q::after {
+  content : none;
+}
+form , input , textarea , select , button , label {
+  font :  inherit;
+  hyphens : auto;
+  background-color : transparent;
+  color : inherit;
+  display : block;
+  appearance : none;
+}
+fieldset {
+  border : none;
+}
+::placeholder {
+  color : unset;
+}
+button , label {
+  cursor : pointer;
+}
+table , tr , td , th , tbody , thead , tfoot {
+  border-collapse : collapse;
+  border-spacing : 0;
+  font : inherit;
+}
+svg {
+  width : 100%;
+  height : initial;
+  display : block;
+  fill : currentColor;
+}
+body {
+  min-height : 100vh;
+  line-height : 1.5em;
+  color : inherit;
+  hyphens : auto;
+  font-smooth : always;
+  -webkit-font-smoothing : antialiased;
+  -moz-osx-font-smoothing : grayscale;
+  background-image: url(/ASSETS/backgroundestrellas.png);
+  background-attachment: fixed;
+}
+
+.Header{
+    width: 100%;
+    background-color: white;
+    
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 1.25rem;
+    position: fixed;
+    z-index: 100;
+    /* Position fixed para que se quede en toda la web y z-index 100 para que este siempre superpuesto en profundidad a todas las etiquetas, puede ser 100 o 50, pero si ponemos 2 es mas facil que se superpongan por usar el zindex en otras */
+
+    .Header-logo{
+        /* En este creo que con JV quiero que cada vez que se haga clic suba arriba de la pagina */
+        width: 2.25rem;
+        min-height: 3.125rem;
+        max-width: 3.125rem;
+        .Header-img{
+           
+        }
+    }
+
+    .Header-menu{
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 2.5rem;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+
+    .Header-burger{
+      width: 1.5625rem;
+      display: none;
+      flex-flow: column nowrap;
+      justify-content: center;
+      gap: .3125rem;
+
+
+
+      .Header-line{
+        width: 1.5625rem;
+        min-height: .125rem;
+        background-color: black;
+      }
+      
+    }
+
+  @media screen and (max-width: 768px){
+    .Header-menu{
+      display: none;
+      }
+    .Header-burger{
+      display: flex;
+    }
+    /* El @media se pone en linea con el contenedor, fuera, o como un elemento mas? */
+    }
+    
+}
+
+.Project{
+    width: 100%;
+    max-width: 75rem;
+    padding: 9rem 4rem 4rem 4rem;
+    gap: 2.5rem;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: start;
+
+    .Project-title{
+        max-width: 45rem;
+        font-size: 5.5rem;
+        font-weight: 700;
+        line-height: 0.95;
+        text-transform: uppercase;
+    }
+
+    .Project-description{
+        max-width: 52rem;
+        font-size: 1rem;
+        line-height: 1.5;
+        
+        border-left: 2px solid black;
+        padding: 0.25rem 0.25rem 1.25rem;
+    }
+
+    .Project-ul{
+        width: 100%;
+        display: flex;
+        flex-flow: row wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
+
+        .Project-li{
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+    }
+
+    .Project-gallery{
+        width: 100%;
+        margin: 1.5rem 0 0 0;
+        gap: 1.25rem;
+        
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: start;
+        align-items: start;
+
+        .Gallery-item{
+            width: 100%;
+            min-height: 36rem;
+            background-color: black;
+            padding: 3rem;
+
+            display: flex;
+            flex-flow: row nowrap;
+            justify-content: center;
+            align-items: center;
+
+            .Gallery-video{
+                width: 65%;
+                height: 24rem;
+                background-color:lightgray ;           
+             }
+        }
+        
+        .Gallery-wrapper{
+            width: 100%;
+            gap: 1.25rem;
+
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+
+            .Gallery-img{
+                width: 100%;
+                min-height: 26rem;
+                background-color: black;
+            }
+        }
+    }
+     .Project-links{
+        width: 100%;
+        gap: 1.25rem;
+
+        display: flex;
+        flex-flow: row nowrap;
+        justify-content: start;
+        align-items: center;
+
+        .Links-button{
+            width: 14rem;
+            min-height: 3.5rem;
+            background-color: black;
+            color: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 1rem;
+            font-weight: 600;
+        }
+    }
+}
+.Project-nav{
+    width: 100%;
+    max-width: 75rem;
+    margin: auto;
+    padding: 2rem 4rem 6rem 4rem;
+    gap: 0.75rem;
+
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+
+    .Nav-wrapper{
+        display: flex;
+        flex-flow: row nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.75rem;
+
+        font-size: 1.125rem;
+        font-weight: 500;
+        
+        .Nav-arrow{
+            width: 3.125rem;
+            min-height: 3.125rem;
+            border: 2px solid black;
+        }
+        
+    
+    }
+
+}
+
+
+
+
+.Contact{
+  width: 100%;
+  min-height: 100dvh;
+  background-color: black;
+  padding: 6rem 4rem;
+
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
+
+  .Contact-wrapper{
+    width: 100%;
+    max-width: 75rem;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: start;
+    gap: 2.5rem;
+
+
+    .Contact-title{
+      font-size: 5rem;
+      font-weight: 700;
+      color: white;
+    }
+    .Contact-text{
+      font-size: 1.5rem;
+      line-height: 1.4;
+      color: white;
+    }
+    .Contact-info{
+      width: 100%;
+      margin: 1.5rem 0 0 0;
+
+      display: flex;
+      flex-flow: row nowrap;
+      justify-content: space-between;
+      align-items: center;
+      gap:2rem;
+
+
+      .Contact-socials{
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 1.5rem;
+
+        .Socials-links{
+          .Socials-logo{
+            width: 1.75rem;
+            min-height: 1.75rem;
+            background-color: white;
+            border-radius: 50%;
+          }
+        }
+      }
+    }
+      .Contact-mail{
+        display: flex;
+        flex-flow: row nowrap;
+        justify-content: start;
+        align-items: center;
+        gap: .875rem;
+
+        color: white;
+      .Mail-logo{ 
+        width: 1.625rem;
+        min-height: 1.625rem;
+        background-color: white;
+      .Mail-link{
+        font-size: 1.125rem;
+        font-weight: 600;
+      }
+    }
+    }
+  }
+
+  @media screen and (max-width: 1024px) {
+    padding: 5rem 2rem;
+
+    .Contact-wrapper{
+      gap: 2rem;
+
+      .Contact-title{
+      }
+
+    }
+    
+  }
+
+  @media screen and (max-width: 768px) {
+    padding: 4rem 1.25rem;
+
+    .Contact-wrapper{
+      gap: 1.75rem;
+
+      .Contact-title{}
+      .Contact-text{}
+
+      .Contact-info{
+        flex-flow: column nowrap;
+        justify-content: start;
+        align-items: start;
+        gap: 2rem;
+        margin: 0.5rem 0 0 0;
+
+        .Contact-mail{
+        }
+      }
+    }
+    
+  }
+}
