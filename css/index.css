@@ -101,14 +101,15 @@ body {
     position: fixed;
     z-index: 100;
     /* Position fixed para que se quede en toda la web y z-index 100 para que este siempre superpuesto en profundidad a todas las etiquetas, puede ser 100 o 50, pero si ponemos 2 es mas facil que se superpongan por usar el zindex en otras */
-
+    
     .Header-logo{
         /* En este creo que con JV quiero que cada vez que se haga clic suba arriba de la pagina */
         width: 2.25rem;
         min-height: 3.125rem;
         max-width: 3.125rem;
-        .Header-img{
-           
+        .Header-h2{
+          font-family: "Just Me Again Down Here", cursive;
+          font-size: 30px;
         }
     }
 
@@ -151,6 +152,7 @@ body {
 
 .Hero{
   width: 100%;
+  background-color: white;
   min-height: 100dvh;
   /* dvh, porque es como vh pero en algunos navegadores se adapta para no consumir espacio que no le "pertenece" a la altura como la barra del navegador */
   padding: 6rem 4rem;
@@ -266,7 +268,7 @@ body {
   align-items: center;
   overflow-x: clip;
   /* se pone overflow en el eje x y en clip porque asi no deja que sobresalga por los lados, mirar apuntes cuaderno */
-
+  
   .Aboutme-wrapper{
     width: 100%;
     max-width: 72rem;
@@ -280,7 +282,6 @@ body {
     .Aboutme-button{
       width: 3.125rem;
       min-height: 3.125rem;
-      border: 2px solid black;
       /* En el border usamos px o rem? */
       flex-shrink: 0;
       /* Flex-shrink 0 evita que el notebook aplaste a los buttons para ajustarse a la pantalla, mirar apuntes */
@@ -344,6 +345,7 @@ body {
     
   }
 
+
   @media screen and (max-width: 768px) {
     min-height: auto;
     /* Auto (valor por referencia), asi elimina el 100dvh y mide los elementos que haya dentro, en este caso el notebook y los botones */
@@ -390,19 +392,24 @@ body {
   max-width: 75rem;
   min-height: 100dvh;
   padding: 4rem 2rem;
+  overflow-x: clip;
 
   display: flex;
   flex-flow: column nowrap;
   justify-content: start;
   align-items: start;
+
+  position: sticky;
+  top: .625rem;
+  z-index: 1;
+
   .Projects-title{
     margin: 0 0 1.25rem 0;
 
     font-size: 5rem;
     font-weight: 700;
-
-
   }
+
   .Projects-wrapper{
       width: 100%;
       min-height: 15.625rem;
@@ -430,7 +437,7 @@ body {
               width: 100%;
               min-height: 100%;
               background-color: black;
-              padding: 20px;
+              padding: 1.25rem;
               border-radius: 1%;
 
               display: flex;
@@ -512,6 +519,10 @@ body {
   justify-content: center;
   align-items: center;
 
+  position: sticky;
+  top: 0;
+  z-index: 2;
+
   .Contact-wrapper{
     width: 100%;
     max-width: 75rem;
@@ -553,8 +564,7 @@ body {
           .Socials-logo{
             width: 1.75rem;
             min-height: 1.75rem;
-            background-color: white;
-            border-radius: 50%;
+            object-fit: contain;
           }
         }
       }
@@ -570,7 +580,7 @@ body {
       .Mail-logo{ 
         width: 1.625rem;
         min-height: 1.625rem;
-        background-color: white;
+        object-fit: contain;
       .Mail-link{
         font-size: 1.125rem;
         font-weight: 600;
