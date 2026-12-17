@@ -1,0 +1,763 @@
+
+:root{
+    font-family: "Space Grotesk", sans-serif;
+    scroll-behavior: smooth;
+}
+* , *::before , *::after {
+  margin : 0;
+  padding : 0;
+  border : 0;
+  box-sizing : border-box;
+  vertical-align : baseline;
+}
+*::before , *::after {
+  display : block;
+}
+img , picture , video , iframe , figure , canvas {
+  max-width : 100%;
+  display : block;
+  width : 100%;
+  height : initial;
+  object-fit : cover;
+  object-position : center center;
+}
+a {
+  display : block;
+  text-decoration : none;
+  color : inherit;
+  font :  inherit;
+}
+p a {
+  display : inline;
+}
+li , menu, summary {
+  list-style-type : none;
+}
+ol {
+  counter-reset : revert;
+}
+h1 , h2 , h3 , h4 , h5 , h6 , p , span , a , strong , blockquote , i , b , u , em , pre , code , mark , del {
+  font :  inherit;
+  line-height :  1em;
+  text-decoration :  none;
+  color : inherit;
+  overflow-wrap : break-word;
+  text-wrap : pretty;
+}
+mark {
+  background-color : transparent;
+}
+blockquote::before , blockquote::after , q::before , q::after {
+  content : none;
+}
+form , input , textarea , select , button , label {
+  font :  inherit;
+  hyphens : auto;
+  background-color : transparent;
+  color : inherit;
+  display : block;
+  appearance : none;
+}
+fieldset {
+  border : none;
+}
+::placeholder {
+  color : unset;
+}
+button , label {
+  cursor : pointer;
+}
+table , tr , td , th , tbody , thead , tfoot {
+  border-collapse : collapse;
+  border-spacing : 0;
+  font : inherit;
+}
+svg {
+  width : 100%;
+  height : initial;
+  display : block;
+  fill : currentColor;
+}
+body {
+  min-height : 100vh;
+  line-height : 1.5em;
+  color : inherit;
+  hyphens : auto;
+  font-smooth : always;
+  -webkit-font-smoothing : antialiased;
+  -moz-osx-font-smoothing : grayscale;
+  background-image: url(../assets/backgroundestrellas.png);
+  background-attachment: fixed;
+}
+
+.Header{
+  width: 100%;
+  
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 1.25rem;
+  position: fixed;
+  z-index: 10;
+  
+  
+  .Header-logo{
+      /* En este creo que con JV quiero que cada vez que se haga clic suba arriba de la pagina */
+      width: 2.25rem;
+      min-height: 3.125rem;
+      max-width: 3.125rem;
+      .Header-a{
+        font-family: "Just Me Again Down Here", cursive;
+        font-size: 30px;
+      }
+  }
+  
+  .Header-nav{
+    .Header-menu{
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 2.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+
+      .Header-item{
+        
+        .Header-link{
+          transition: all .5s ease;
+        }
+      }
+
+    .Header-link:hover{
+      transform: scale(110%);
+    }
+  }
+  }
+
+  .Header-burguer{
+    width: 1.5625rem;
+    display: none;
+    flex-flow: column nowrap;
+    justify-content: center;
+    gap: .3125rem;
+
+
+
+    .Header-line{
+      width: 1.5625rem;
+      min-height: .125rem;
+      background-color: black;
+    }
+    
+  }
+}
+@media (max-width: 768px){
+  .Header{
+    .Header-nav{
+      width: 100%;
+      min-height: 100dvh;
+      background: (255, 255, 255, 0.65);
+      backdrop-filter: blur(15px);
+
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 11;
+
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    .Header-nav.isActive{
+      display: flex;
+    } 
+    .Header-nav{
+      .Header-menu{
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+
+        .Header-item{
+          .Header-link{
+            font-size: 1.75rem;
+            font-weight: 600;
+          }
+      }
+    }
+    }
+    
+  
+    .Header-burguer{
+      display: flex;
+      justify-content: end;
+      position: relative;
+      z-index: 12;
+    }
+  }
+}
+
+.Hero{
+  width: 100%;
+  background-color: white;
+  min-height: 100dvh;
+  /* dvh, porque es como vh pero en algunos navegadores se adapta para no consumir espacio que no le "pertenece" a la altura como la barra del navegador */
+  padding: 6rem 4rem;
+  /* Estas medidas de padding, segun gemini, son los aproximados en los que se suelen poner los padding a nivel de diseño editorial */
+
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+
+    .Hero-wrapper{
+      width: 100%;
+      max-width: 75rem;
+
+      display: flex;
+      flex-flow: column nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+
+        .Hero-Rocio{
+          display: flex;
+          flex-flow: row nowrap;
+          justify-content: center;
+          align-items: center;
+          gap: 3rem;
+
+            .Hero-img{
+              width: 20rem;
+              min-height: 20rem;
+
+              display: block;
+              /* display block en las imagenes porque estas por defecto son inline y si ponemos block se ajusta a la pagina y no a la imagen/contenido */
+              
+            }
+            .Hero-h1{
+              font-size: 5.5rem;
+              line-height: 0.9;
+              font-family: "Just Me Again Down Here", cursive;
+
+            }
+        }
+    }
+      .Hero-description{
+        gap: 3rem;
+
+        display: flex;
+        flex-flow: row wrap;
+        justify-content: center;
+        align-items: center;
+
+        font-size: 1.125rem;
+
+      }
+  @media (max-width: 1024px) {
+    padding: 5rem 2rem;
+
+    .Hero-wrapper{
+      gap: 2rem;
+
+      .Hero-Rocio{
+        gap: 2rem;
+
+        .Hero-img{
+          width: 16rem;
+          min-height: 16rem;
+        }
+
+        .Hero-h2{
+
+        }
+      }
+      .Hero-description{
+        gap: 1.75rem;
+
+      }
+    }
+    
+  }
+  @media (max-width: 768px) {
+
+    .Hero-wrapper{
+      align-items: center;
+
+      .Hero-Rocio{
+        flex-flow: column-reverse nowrap;
+        align-items: center;
+
+        .Hero-img{
+          width: 20rem;
+        }
+      }
+  
+      .Hero-description{
+        flex-flow: column nowrap;
+        align-items: center;
+        gap: .625rem; 
+
+
+      }
+    }
+    
+  }
+}
+/* Solución propuesta por Edu: crear un pseudoelemento :before pegado justo debajo del Hero para hacer un degradado con el fondo de estrellas */
+.Hero::before {
+  content: ''; /* Obligatorio en ::before y ::after para que el navegador dibuje el elemento; se deja vacío porque solo queremos una caja visual sin texto */
+  display: block; /* Convierte el pseudoelemento en bloque para poder darle ancho y alto */
+  width: 100%; 
+  min-height: 250px; 
+  background: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%); /* Degradado vertical (180deg) que empieza en blanco sólido (opacidad 1) y termina totalmente transparente (opacidad 0) */
+  position: absolute; /* Lo saca del flujo normal para poder colocarlo justo en el borde inferior del Hero (requiere position: relative en .Hero) */
+  bottom: -250px; /* Lo empuja hacia abajo exactamente su misma altura (100px) para que quede pegado por fuera debajo del Hero */
+  
+}
+
+.Aboutme{
+  width: 100%;
+  min-height: 100dvh;
+  /* dvh: para ocupar siempre el alto del monitor y que no ocupe mas espacio del que deberia */
+  padding: 6rem 4rem;
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: space-between;
+  align-items: center;
+  overflow-x: clip;
+  /* se pone overflow en el eje x y en clip porque asi no deja que sobresalga por los lados, mirar apuntes cuaderno */
+  
+  .Aboutme-wrapper{
+    width: 100%;
+    max-width: 72rem;
+
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.875rem;
+    
+
+    .Aboutme-button{
+      width: 3.125rem;
+      min-height: 3.125rem;
+      flex-shrink: 0;
+      /* Flex-shrink 0 evita que el notebook aplaste a los buttons para ajustarse a la pantalla, mirar apuntes */
+    }
+    .Aboutme-button:hover{
+        transform: scale(110%);
+      }
+    .Aboutme-notebook{
+      width: 100%;
+      max-width: 54rem;
+      min-height: 35rem;
+
+      border-radius: 50px;
+      /* background: #e0e0e0;
+      box-shadow:  20px 20px 60px #bebebe,
+             -20px -20px 60px #ffffff; */
+
+      position: relative;
+      .Notebook-wrapper{
+        width: 100%;
+        min-height: 100%;
+        background-color: black;
+        padding: 0.75rem;
+
+        display: flex;
+        flex-flow: row nowrap;
+        border: 1px solid white;
+
+        position: absolute;
+        top: 0;
+        left: 0;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: all 1s ease;
+        
+        .Notebook-page{
+          width: 50%;
+          min-height: 100%;
+          background-color: white;
+          border: 1px solid black;
+          object-fit: contain;
+          overflow: hidden;
+
+          .Notebook-img{
+          }
+        }
+      }
+      
+      .Notebook-wrapper.isVisible{
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+  }
+
+  @media (max-width: 1024px) {
+    padding: 5rem 2rem;
+
+    .Aboutme-wrapper{
+      gap: 1.25rem;
+      .Aboutme-button{
+        width: 2.5rem;
+        min-height: 2.5rem;
+        
+      }
+
+      .Aboutme-notebook{
+        max-width: 36rem;
+        min-height: 23.5rem;
+
+        .Notebook-wrapper{
+          padding: 0.5rem;
+        }
+      }
+
+    }
+    
+  }
+
+
+  @media (max-width: 768px) {
+    min-height: auto;
+    /* Auto (valor por referencia), asi elimina el 100dvh y mide los elementos que haya dentro, en este caso el notebook y los botones */
+    padding: 4rem 1.25rem;
+
+    .Aboutme-wrapper{
+      position: relative;
+      padding: 0 0 3.75rem 0;
+
+      .Aboutme-notebook{
+        max-width: 24rem;
+        min-height: 15.5rem;
+
+        .Notebook-wrapper{
+          padding: .35rem;
+        }
+      }
+
+      .Aboutme-button{
+        width: 2.5rem;
+        min-height: 2.5rem;
+        position: absolute;
+        bottom: 0;
+        /* position absolute para poner los dos buttons debajo del cuaderno y botton 0 para que se peguen debajo */
+      }
+      .Aboutme-button--left{
+        right: 50%;
+        margin: 0 .625rem 0 0;
+      }
+      .Aboutme-button--right{
+        left: 50%;
+        margin: 0 0 0 .625rem;
+      }
+    }
+    
+  }
+}
+
+.Projects{
+  width: 100%;
+  max-width: 65rem;
+  padding: 1rem 2rem 6rem 2rem;
+  overflow-x: clip;
+  margin: 0 auto;
+
+  display: flex;
+  flex-flow: column nowrap;
+
+  position: sticky;
+  top: 4rem;
+  z-index: 1;
+
+  .Projects-title{
+    margin: 0 0 1.25rem 0;
+
+    font-size: 5rem;
+    font-weight: 700;
+  }
+
+  .Projects-wrapper{
+      width: 100%;
+      min-height: 15.625rem;
+      gap: 1.25rem;
+
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+    
+      .Projects-columns{
+          position: relative;
+          border-radius: 8px;
+          transition: all 0.35s ease, box-shadow 0.35s ease;
+
+          .Projects-img{
+              width: 100%;
+              background-color: #313030;
+              padding: .3125rem;
+              border-radius: 8px;
+              display: block;
+
+          }
+
+
+          .Projects-overlay{
+              width: 100%;
+              min-height: 100%;
+              background-color: black;
+              padding: 1.25rem;
+              border-radius: 8px;
+
+              display: flex;
+              flex-flow: row nowrap;
+              justify-content: space-between;
+              align-items: end;
+
+              /* este flex se le aplica al texto en h3, para que se coloque donde queramos, aunque no tenga una etiqueta como tal */
+
+              position: absolute;
+              top: 0;
+              left: 0;
+              /* top 0 y left 0 para anclar bien la etiqueta por arriba y la izquierda */
+
+              color: white;
+              opacity: 0%;
+              pointer-events: none;
+              transition: all .5s ease;
+
+              .Projects-h3{
+                font-size: 3.75rem;
+                font-weight: 600; 
+              }
+              .Projects-arrow{
+                width: 3rem;
+                min-height: 3rem;
+                object-fit: contain;
+                transition: all .3s ease;
+              }
+          }
+          &:hover {
+            transform: translateY(-8px);
+            .Projects-overlay{
+              opacity: 70%;
+              pointer-events: auto;  
+            }
+          }
+          /* & hace referencia a la etiqueta madre, por eso va dentro, en este caso es projects-columns, sino, tendriamos que ponerlo fuera de la etiqueta y escribirlo */
+          
+      }
+    }
+    
+  .Projects-more{
+    width: 100%;
+    margin: 2rem 0 0 0;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: start;
+
+    .Projects-link{
+      padding: 0.85rem 2.2rem;
+      background-color: #1a1a1a;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      border: 2px solid black;
+      transition: all 0.3s ease;
+    }
+    .Projects-link:hover {
+      background-color: white;
+      color: black;
+      transform: translateY(-0.25rem);
+    }
+  }
+  
+  @media (max-width: 1024px) {
+    padding: 3rem 2rem;
+
+    .Projects-wrapper{
+      gap: 1rem;
+
+      .Projects-columns{
+        .Projects-overlay{
+          padding: 1rem;
+          gap: 0.75rem;
+          .Projects-h3{
+            font-size: 2.25rem;
+          }
+          .Projects-arrow{
+            width: 2.25rem;
+            min-height: 2.25rem;
+          }
+        }
+      }
+    }
+    
+  }
+
+  @media (max-width: 768px) {
+    padding: 5rem 1.25rem 4rem 1.25rem;
+    position: static;
+
+    .Projects-title{
+      font-size: 2.75rem;
+      margin: 0 0 1rem 0;
+    }
+
+    .Projects-wrapper{
+      grid-template-columns: 1fr;
+
+      .Projects-columns{
+        .Projects-overlay{
+          padding: 1rem;
+          gap: 0.75rem;
+          opacity: 70%;
+          pointer-events: auto;
+
+          .Projects-h3{
+            font-size: 1.25rem;
+          }
+          
+          .Projects-arrow{
+            width: 1.75rem;
+            min-height: 1.75rem;
+          }
+
+          
+        }
+      }
+    }
+  }
+}
+
+.Contact{
+  width: 100%;
+  min-height: 100dvh;
+  background-color: black;
+  padding: 6rem 4rem;
+
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
+
+  position: sticky;
+  top: 0;
+  z-index: 2;
+
+  .Contact-wrapper{
+    width: 100%;
+    max-width: 75rem;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: start;
+    gap: 2.5rem;
+
+
+    .Contact-title{
+      font-size: 5rem;
+      font-weight: 700;
+      color: white;
+    }
+    .Contact-text{
+      font-size: 1.5rem;
+      line-height: 1.4;
+      color: white;
+    }
+    .Contact-info{
+      width: 100%;
+      margin: 1.5rem 0 0 0;
+
+      display: flex;
+      flex-flow: row nowrap;
+      justify-content: space-between;
+      align-items: center;
+      gap:2rem;
+
+
+      .Contact-socials{
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 1.5rem;
+
+        .Socials-links{
+          .Socials-logo{
+            width: 1.75rem;
+            min-height: 1.75rem;
+            object-fit: contain;
+          }
+          &:hover{
+            transform: scale(110%);
+          }
+        }
+      }
+      
+      
+    }
+      .Contact-mail{
+
+        color: white;
+    
+        .Mail-link{
+          display: flex;
+          flex-flow: row nowrap;
+          justify-content: start;
+          align-items: center;
+          gap: .875rem;
+
+          font-size: 1.125rem;
+          font-weight: 600;
+          .Mail-logo{ 
+          width: 1.625rem;
+          min-height: 1.625rem;
+          object-fit: contain;
+          &:hover{
+          transform: scale(110%);
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 1024px) {
+    padding: 5rem 2rem;
+
+    .Contact-wrapper{
+      gap: 2rem;
+
+      .Contact-title{
+      }
+    } 
+  }
+
+  @media (max-width: 768px) {
+    padding: 4rem 1.25rem;
+
+    .Contact-wrapper{
+    gap: 1.75rem;
+
+      .Contact-title{}
+      .Contact-text{}
+
+      .Contact-info{
+        flex-flow: column nowrap;
+        justify-content: start;
+        align-items: start;
+        gap: 2rem;
+        margin: 0.5rem 0 0 0;
+
+        .Contact-mail{
+        }
+      } 
+    }   
+  }
+}
