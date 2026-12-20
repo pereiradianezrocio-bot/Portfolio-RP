@@ -1,6 +1,25 @@
-
 :root{
-    font-family: "Space Grotesk", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
+  scroll-behavior: smooth;
+
+  --color-bg-primary: #ffffff;
+  --color-bg-dark: #000000;
+  --color-bg-btn: #1a1a1a;
+  --color-bg-card: #313030;
+
+  --color-text-main: #000000;
+  --color-text-inverse: #ffffff;
+
+  --color-glass-bg: rgba(255, 255, 255, 0.65);
+
+  /* Añado esto como consejo de Edu para que los dvh funcionen en los navegadores que lo soporten únicamente */
+  --full-vh: 100vh;
+}
+
+@supports (min-height: 100dvh) {
+  :root {
+    --full-vh: 100dvh;
+  }
 }
 * , *::before , *::after {
   margin : 0;
@@ -90,101 +109,132 @@ body {
 }
 
 .Header{
-    width: 100%;
-    
-    display: flex;
-    flex-flow: row nowrap;
-    justify-content: space-between;
-    align-items: center;
+  width: 100%;
+  
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
 
-    padding: 1.25rem;
-    position: fixed;
-    z-index: 10;
+  padding: 1.25rem;
+  position: fixed;
+  z-index: 10;
 
-    color: white;
+  color: var(--color-text-inverse);
+  
+  .Header-logo{
+    width: 2.25rem;
+    min-height: 3.125rem;
+    max-width: 3.125rem;
+    transition: all .5s ease;
     
-    
-    .Header-logo{
-        width: 2.25rem;
-        min-height: 3.125rem;
-        max-width: 3.125rem;
-        transition: all .5s ease;
-        .Header-a{
-          font-family: "Just Me Again Down Here", cursive;
-          font-size: 30px;
-        }
-        &:hover{
-          transform: scale(110%);
-        }
+    .Header-a{
+      font-family: "Just Me Again Down Here", cursive;
+      font-size: 30px;
     }
-    
-    .Header-nav{
-      .Header-menu{
-        display: grid;
-        grid-template-columns: repeat(3,1fr);
-        gap: 2.5rem;
-        font-size: 1rem;
-        font-weight: 500;
+  }
+  .Header-logo:hover{
+      transform: scale(110%);
+    }
+  
+  .Header-nav{
+    .Header-menu{
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 2.5rem;
+      font-size: 1rem;
+      font-weight: 500;
 
-        .Header-item{
-          
-          .Header-link{
-            transition: all .5s ease;
-          }
+      .Header-item{
+        
+        .Header-link{
+          transition: all .5s ease;
         }
-
-      .Header-link:hover{
-        transform: scale(110%);
       }
-    }
-    }
 
-    .Header-burger{
+    .Header-link:hover{
+      transform: scale(110%);
+    }
+  }
+  }
+
+  .Header-burguer{
+    width: 1.5625rem;
+    display: none;
+    flex-flow: column nowrap;
+    justify-content: center;
+    gap: .3125rem;
+    color: var(--color-text-inverse);
+
+    .Header-line{
       width: 1.5625rem;
-      display: none;
-      flex-flow: column nowrap;
-      justify-content: center;
-      gap: .3125rem;
-
-
-
-      .Header-line{
-        width: 1.5625rem;
-        min-height: .125rem;
-        background-color: white;
-      }
-      
-    }
-
-  @media (max-width: 768px){
-    .Header-nav{
-      display: none;
-      }
-    .Header-burger{
-      display: flex;
-      justify-content: end;
+      min-height: .125rem;
+      background-color: var(--color-bg-primary);
     }
     
-    }
-    
+  }
 }
 
+
+@media (max-width: 768px){
+  .Header{
+    .Header-nav{
+      width: 100%;
+      min-height: var(--full-vh);
+      background: var(--color-glass-bg);
+      backdrop-filter: blur(15px);
+
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 11;
+
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    .Header-nav.isActive{
+      display: flex;
+    } 
+    .Header-nav{
+      .Header-menu{
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+
+        .Header-item{
+          .Header-link{
+            font-size: 1.75rem;
+            font-weight: 600;
+          }
+      }
+    }
+    }
+    
+    
+  
+    .Header-burguer{
+      display: flex;
+      justify-content: end;
+      position: relative;
+      z-index: 12;
+    }
+  }
+}
 
 
 .Contact{
   width: 100%;
-  min-height: 100dvh;
-  background-color: black;
+  min-height: var(--full-vh);
+  background-color: var(--color-bg-dark);
   padding: 6rem 4rem;
 
   display: flex;
   flex-flow: column nowrap;
   justify-content: center;
   align-items: center;
-
-  position: sticky;
-  top: 0;
-  z-index: 2;
 
   .Contact-wrapper{
     width: 100%;
@@ -200,12 +250,12 @@ body {
     .Contact-title{
       font-size: 5rem;
       font-weight: 700;
-      color: white;
+      color: var(--color-text-inverse);
     }
     .Contact-text{
       font-size: 1.5rem;
       line-height: 1.4;
-      color: white;
+      color: var(--color-text-inverse);
     }
     .Contact-info{
       width: 100%;
@@ -224,6 +274,7 @@ body {
         gap: 1.5rem;
 
         .Socials-links{
+          transition: all .3s ease;
           .Socials-logo{
             width: 1.75rem;
             min-height: 1.75rem;
@@ -239,7 +290,7 @@ body {
     }
       .Contact-mail{
 
-        color: white;
+        color: var(--color-text-inverse);
     
         .Mail-link{
           display: flex;
@@ -254,6 +305,7 @@ body {
           width: 1.625rem;
           min-height: 1.625rem;
           object-fit: contain;
+          transition: all .3s ease;
           &:hover{
           transform: scale(110%);
           }

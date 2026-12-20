@@ -1,170 +1,294 @@
+:root {
+  font-family: "Space Grotesk", sans-serif;
 
-:root{
-    font-family: "Space Grotesk", sans-serif;
+  --color-bg-primary: #ffffff;
+  --color-bg-dark: #000000;
+  --color-bg-btn: #1a1a1a;
+  --color-bg-card: #313030;
+
+  --color-text-main: #000000;
+  --color-text-inverse: #ffffff;
+
+  --color-glass-bg: rgba(255, 255, 255, 0.65);
+
+  /* Añado esto como consejo de Edu y gemini para que los dvh funcionen en los navegadores que lo soporten únicamente */
+  --full-vh: 100vh;
 }
-* , *::before , *::after {
-  margin : 0;
-  padding : 0;
-  border : 0;
-  box-sizing : border-box;
-  vertical-align : baseline;
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-sizing: border-box;
+  vertical-align: baseline;
 }
-*::before , *::after {
-  display : block;
+
+*::before,
+*::after {
+  display: block;
 }
-img , picture , video , iframe , figure , canvas {
-  max-width : 100%;
-  display : block;
-  width : 100%;
-  height : initial;
-  object-fit : cover;
-  object-position : center center;
+
+img,
+picture,
+video,
+iframe,
+figure,
+canvas {
+  max-width: 100%;
+  display: block;
+  width: 100%;
+  height: initial;
+  object-fit: cover;
+  object-position: center center;
 }
+
 a {
-  display : block;
-  text-decoration : none;
-  color : inherit;
-  font :  inherit;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  font: inherit;
 }
+
 p a {
-  display : inline;
+  display: inline;
 }
-li , menu, summary {
-  list-style-type : none;
+
+li,
+menu,
+summary {
+  list-style-type: none;
 }
+
 ol {
-  counter-reset : revert;
+  counter-reset: revert;
 }
-h1 , h2 , h3 , h4 , h5 , h6 , p , span , a , strong , blockquote , i , b , u , em , pre , code , mark , del {
-  font :  inherit;
-  line-height :  1em;
-  text-decoration :  none;
-  color : inherit;
-  overflow-wrap : break-word;
-  text-wrap : pretty;
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+a,
+strong,
+blockquote,
+i,
+b,
+u,
+em,
+pre,
+code,
+mark,
+del {
+  font: inherit;
+  line-height: 1em;
+  text-decoration: none;
+  color: inherit;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
 }
+
 mark {
-  background-color : transparent;
+  background-color: transparent;
 }
-blockquote::before , blockquote::after , q::before , q::after {
-  content : none;
+
+blockquote::before,
+blockquote::after,
+q::before,
+q::after {
+  content: none;
 }
-form , input , textarea , select , button , label {
-  font :  inherit;
-  hyphens : auto;
-  background-color : transparent;
-  color : inherit;
-  display : block;
-  appearance : none;
+
+form,
+input,
+textarea,
+select,
+button,
+label {
+  font: inherit;
+  hyphens: auto;
+  background-color: transparent;
+  color: inherit;
+  display: block;
+  appearance: none;
 }
+
 fieldset {
-  border : none;
+  border: none;
 }
+
 ::placeholder {
-  color : unset;
+  color: unset;
 }
-button , label {
-  cursor : pointer;
+
+button,
+label {
+  cursor: pointer;
 }
-table , tr , td , th , tbody , thead , tfoot {
-  border-collapse : collapse;
-  border-spacing : 0;
-  font : inherit;
+
+table,
+tr,
+td,
+th,
+tbody,
+thead,
+tfoot {
+  border-collapse: collapse;
+  border-spacing: 0;
+  font: inherit;
 }
+
 svg {
-  width : 100%;
-  height : initial;
-  display : block;
-  fill : currentColor;
+  width: 100%;
+  height: initial;
+  display: block;
+  fill: currentColor;
 }
+
 body {
-  min-height : 100vh;
-  line-height : 1.5em;
-  color : inherit;
-  hyphens : auto;
-  font-smooth : always;
-  -webkit-font-smoothing : antialiased;
-  -moz-osx-font-smoothing : grayscale;
+  min-height: 100vh;
+  line-height: 1.5em;
+  color: inherit;
+  hyphens: auto;
+  font-smooth: always;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   background-image: url(../assets/backgroundestrellas.png);
   background-attachment: fixed;
 }
 
-.Header{
-    width: 100%;
-    
-    display: flex;
-    flex-flow: row nowrap;
-    justify-content: space-between;
-    align-items: center;
+.Header {
+  width: 100%;
 
-    padding: 1.25rem;
-    position: fixed;
-    z-index: 10;
-    
-    
-    .Header-logo{
-        /* En este creo que con JV quiero que cada vez que se haga clic suba arriba de la pagina */
-        width: 2.25rem;
-        min-height: 3.125rem;
-        max-width: 3.125rem;
-        .Header-a{
-          font-family: "Just Me Again Down Here", cursive;
-          font-size: 30px;
-        }
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 1.25rem;
+  position: fixed;
+  z-index: 10;
+
+  .Header-logo {
+    width: 2.25rem;
+    min-height: 3.125rem;
+    max-width: 3.125rem;
+    transition: all .5s ease;
+
+    .Header-a {
+      font-family: "Just Me Again Down Here", cursive;
+      font-size: 30px;
     }
-    
-    .Header-nav{
-      .Header-menu{
-        display: grid;
-        grid-template-columns: repeat(3,1fr);
-        gap: 2.5rem;
-        font-size: 1rem;
-        font-weight: 500;
+  }
 
-        .Header-item{
-          
-          .Header-link{
-            transition: all .5s ease;
-          }
+  .Header-logo:hover {
+    transform: scale(110%);
+  }
+
+  .Header-nav {
+    .Header-menu {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+
+      .Header-item {
+
+        .Header-link {
+          transition: all .5s ease;
         }
+      }
 
-      .Header-link:hover{
+      .Header-link:hover {
         transform: scale(110%);
       }
     }
-    }
+  }
 
-    .Header-burger{
+  .Header-burguer {
+    width: 1.5625rem;
+    display: none;
+    flex-flow: column nowrap;
+    justify-content: center;
+    gap: .3125rem;
+
+
+
+    .Header-line {
       width: 1.5625rem;
-      display: none;
-      flex-flow: column nowrap;
-      justify-content: center;
-      gap: .3125rem;
-
-
-
-      .Header-line{
-        width: 1.5625rem;
-        min-height: .125rem;
-        background-color: black;
-      }
-      
+      min-height: .125rem;
+      background-color: var(--color-text-main);
     }
 
-  @media (max-width: 768px){
-    .Header-nav{
-      display: none;
-      }
-    .Header-burger{
-      display: flex;
-      justify-content: end;
-    }
-    
-    }
-    
+  }
 }
 
-.Project{
+.Header.isLight {
+  color: var(--color-text-inverse);
+
+  .Header-burguer {
+    .Header-line {
+      background-color: var(--color-text-inverse);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .Header {
+    .Header-nav {
+      width: 100%;
+      min-height: var(--full-vh);
+      background: var(--color-glass-bg);
+      backdrop-filter: blur(15px);
+
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 11;
+
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .Header-nav.isActive {
+      display: flex;
+    }
+
+    .Header-nav {
+      .Header-menu {
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+
+        .Header-item {
+          .Header-link {
+            font-size: 1.75rem;
+            font-weight: 600;
+          }
+        }
+      }
+    }
+
+
+
+    .Header-burguer {
+      display: flex;
+      justify-content: end;
+      position: relative;
+      z-index: 12;
+    }
+  }
+}
+
+.Project {
   width: 100%;
   max-width: 75rem;
   padding: 9rem 4rem 4rem 4rem;
@@ -176,21 +300,25 @@ body {
   align-items: start;
   margin: 0 auto;
 
-  .Project-title{
-      max-width: 45rem;
-      font-size: 5.5rem;
-      font-weight: 700;
-      line-height: 0.95;
-      text-transform: uppercase;
+  position: sticky;
+  top: -40vh;
+  z-index: 1;
+
+  .Project-title {
+    max-width: 45rem;
+    font-size: 5.5rem;
+    font-weight: 700;
+    line-height: 0.95;
+    text-transform: uppercase;
   }
 
-  .Project-description{
-      max-width: 52rem;
-      font-size: 1rem;
-      line-height: 1.5;
-      
-      border-left: 2px solid black;
-      padding: 0.25rem 0.25rem 1.25rem;
+  .Project-description {
+    max-width: 52rem;
+    font-size: 1rem;
+    line-height: 1.5;
+
+    border-left: 2px solid black;
+    padding: 0.25rem 0.25rem 1.25rem;
   }
 
   .Project-ul {
@@ -203,33 +331,33 @@ body {
 
     .Project-li {
       padding: 0.7rem 1.75rem;
-      background: rgba(255, 255, 255, 0.35); 
-      backdrop-filter: blur(10px); 
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(10px);
 
       color: #1a1a1a;
       font-size: 0.95rem;
       font-weight: 500;
 
-      border-radius: 50px; 
-      border: 1px solid rgba(255, 255, 255, 0.8); 
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06), 
-                  inset 0 1px 2px rgba(255, 255, 255, 0.9); 
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
 
       /* El efecto orbe/cristal se lo pedi a gemini porque lo habia hecho como unos buttons y al no ser "clicables" era un poco confuso. Este es el prompt que utilizé: "En mi CSS tengo unos li (.Project-li) que ahora mismo tienen fondo negro y parecen botones, pero solo son etiquetas de información (rol, año, stack...). ¿Cómo les doy un estilo transparente tipo cristal u orbe para que se vea el fondo de estrellas por detrás y no parezcan clicables? Te paso mi css" */
-    }   
+    }
   }
 
-  .Project-gallery{
+  .Project-gallery {
     width: 100%;
     margin: 1.5rem 0 0 0;
     gap: 1.25rem;
-    
+
     display: flex;
     flex-flow: column nowrap;
     justify-content: start;
     align-items: start;
 
-    .Gallery-item{
+    .Gallery-item {
       width: 100%;
       background-color: black;
       padding: 3rem;
@@ -242,7 +370,7 @@ body {
       position: relative;
       overflow: hidden;
 
-      .Gallery-background{
+      .Gallery-background {
         width: 100%;
         min-height: 100%;
         object-fit: cover;
@@ -255,34 +383,36 @@ body {
         transform: scale(1.1);
         opacity: 0.7;
         z-index: 0;
-        
+
       }
-      .Gallery-video{
-          width: 65%;
-          object-fit: cover;
-          background-color:lightgray ;   
-          
-          position: relative;
-          z-index: 1;
-        }
+
+      .Gallery-video {
+        width: 65%;
+        object-fit: cover;
+        background-color: lightgray;
+
+        position: relative;
+        z-index: 1;
+      }
     }
-    
-    .Gallery-wrapper{
+
+    .Gallery-wrapper {
+      width: 100%;
+      gap: 1.25rem;
+
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+
+      .Gallery-img {
         width: 100%;
-        gap: 1.25rem;
-
-        display: grid;
-        grid-template-columns: repeat(3,1fr);
-
-        .Gallery-img{
-            width: 100%;
-            object-fit: contain;
-            background-color: black;
-            display: block;
-        }
+        object-fit: contain;
+        background-color: black;
+        display: block;
+      }
     }
   }
-  .Project-links{
+
+  .Project-links {
     width: 100%;
     gap: 1.25rem;
 
@@ -291,7 +421,7 @@ body {
     justify-content: start;
     align-items: center;
 
-    .Links-button{
+    .Links-button {
       padding: 0.85rem 2.2rem;
       background-color: #1a1a1a;
       color: white;
@@ -301,154 +431,155 @@ body {
       border: 2px solid black;
       transition: all 0.3s ease;
 
-      &:hover{
-      background-color: white;
-      color: black;
-      transform: translateY(-0.25rem);
+      &:hover {
+        background-color: white;
+        color: black;
+        transform: translateY(-0.25rem);
+      }
     }
-    }
-    
   }
 
-  @media (max-width: 1024px){
+  .Project-nav {
+    width: 100%;
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 2rem 0 6rem 0;
+    gap: 0.75rem;
+
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+
+    .Nav-wrapper {
+      display: flex;
+      flex-flow: row nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+
+      font-size: 1.125rem;
+      font-weight: 500;
+
+      .Nav-arrow {
+        width: 3.125rem;
+        min-height: 3.125rem;
+        object-fit: contain;
+        transition: all .5s ease;
+
+        &:hover {
+          transform: scale(110%);
+        }
+      }
+    }
+  }
+
+  @media (max-width: 1024px) {
     padding: 7.5rem 2rem 3rem 2rem;
     gap: 2rem;
 
-    .Project-title{
+    .Project-title {
       font-size: 3.75rem;
     }
 
-    .Project-ul{
+    .Project-ul {
       justify-content: start;
       gap: 1rem;
     }
 
-    .Project-gallery{
+    .Project-gallery {
       gap: 1rem;
-      .Gallery-item{
+
+      .Gallery-item {
         padding: 2rem;
 
-        .Gallery-video{
+        .Gallery-video {
           width: 85%;
         }
       }
-      .Gallery-wrapper{
-        gap: 1rem;
 
-        .Gallery-img{
-        }
+      .Gallery-wrapper {
+        gap: 1rem;
       }
+    }
+
+    .Project-nav {
+      padding: 1.5rem 0 4rem 0;
     }
   }
 
-  @media (max-width: 768px){
+  @media (max-width: 768px) {
     padding: 6.5rem 1.25rem 2.5rem 1.25rem;
     gap: 1.5rem;
+    position: static;
 
-    .Project-title{
+    .Project-title {
       font-size: 2.5rem;
     }
 
-    .Project-description{
+    .Project-description {
       font-size: 0.95rem;
       padding: 0.25rem 0 0.75rem 0.875rem;
     }
 
-    .Project-ul{
+    .Project-ul {
       display: grid;
-      grid-template-columns: repeat(2,1fr);
+      grid-template-columns: repeat(2, 1fr);
       padding: 0.75rem;
 
-      .Project-li{
+      .Project-li {
         padding: 0.6rem 1rem;
         font-size: 0.85rem;
         text-align: center;
       }
     }
-    .Project-gallery{
+
+    .Project-gallery {
       margin: 0.75rem 0 0 0;
       gap: 1rem;
 
-      .Gallery-item{
+      .Gallery-item {
         min-height: auto;
         padding: 1.25rem;
 
-        .Gallery-video{
+        .Gallery-video {
           width: 100%;
         }
-    }
-    .Gallery-wrapper{
-      gap: 1rem;
-      grid-template-columns: repeat(1,1fr);
-
-      .Gallery-img{
-        padding: 1.25rem;
-      }
-    }
-    }
-  }
-}
-
-
-
-.Project-nav{
-  width: 100%;
-  max-width: 75rem;
-  margin: 0 auto;
-  padding: 2rem 4rem 6rem 4rem;
-  gap: 0.75rem;
-
-  display: flex;
-  flex-flow: row nowrap;
-  justify-content: space-between;
-  align-items: center;
-
-  .Nav-wrapper{
-    display: flex;
-    flex-flow: row nowrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0.75rem;
-
-    font-size: 1.125rem;
-    font-weight: 500;
-    
-    .Nav-arrow{
-      width: 3.125rem;
-      min-height: 3.125rem;
-      object-fit: contain;
-      transition: all .5s ease;
-
-      &:hover{
-        transform: scale(110%);
-      }
-    }
-  }
-  @media (max-width:1024px){
-    padding: 1.5rem 2rem 4rem 2rem;
-  }
-  @media (max-width: 768px){
-    padding: 1rem 1.25rem 3rem 1.25rem;
-
-    .Nav-wrapper{
-      gap: 0;
-
-      span{
-        display: none;
       }
 
-      .Nav-arrow{
-        width: 2.5rem;
-        min-height: 2.rem;
+      .Gallery-wrapper {
+        gap: 1rem;
+        grid-template-columns: repeat(1, 1fr);
+
+        .Gallery-img {
+          padding: 1.25rem;
+        }
+      }
+    }
+
+    .Project-nav {
+      padding: 1rem 0 3rem 0;
+
+      .Nav-wrapper {
+        gap: 0;
+
+        span {
+          display: none;
+        }
+
+        .Nav-arrow {
+          width: 2.5rem;
+          min-height: 2.5rem;
+        }
       }
     }
   }
 }
 
-.Contact{
+.Contact {
   width: 100%;
-  min-height: 100dvh;
-  background-color: black;
+  min-height: var(--full-vh);
+  background-color: var(--color-bg-dark);
   padding: 6rem 4rem;
 
   display: flex;
@@ -460,7 +591,7 @@ body {
   top: 0;
   z-index: 2;
 
-  .Contact-wrapper{
+  .Contact-wrapper {
     width: 100%;
     max-width: 75rem;
 
@@ -471,17 +602,19 @@ body {
     gap: 2.5rem;
 
 
-    .Contact-title{
+    .Contact-title {
       font-size: 5rem;
       font-weight: 700;
-      color: white;
+      color: var(--color-text-inverse);
     }
-    .Contact-text{
+
+    .Contact-text {
       font-size: 1.5rem;
       line-height: 1.4;
-      color: white;
+      color: var(--color-text-inverse);
     }
-    .Contact-info{
+
+    .Contact-info {
       width: 100%;
       margin: 1.5rem 0 0 0;
 
@@ -489,47 +622,54 @@ body {
       flex-flow: row nowrap;
       justify-content: space-between;
       align-items: center;
-      gap:2rem;
+      gap: 2rem;
 
 
-      .Contact-socials{
+      .Contact-socials {
         display: grid;
-        grid-template-columns: repeat(3,1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 1.5rem;
 
-        .Socials-links{
-          .Socials-logo{
+        .Socials-links {
+          transition: all .3s ease;
+
+          .Socials-logo {
             width: 1.75rem;
             min-height: 1.75rem;
             object-fit: contain;
           }
-          &:hover{
+
+          &:hover {
             transform: scale(110%);
           }
         }
       }
-      
-      
+
+
     }
-      .Contact-mail{
 
-        color: white;
-    
-        .Mail-link{
-          display: flex;
-          flex-flow: row nowrap;
-          justify-content: start;
-          align-items: center;
-          gap: .875rem;
+    .Contact-mail {
 
-          font-size: 1.125rem;
-          font-weight: 600;
-          .Mail-logo{ 
+      color: var(--color-text-inverse);
+
+      .Mail-link {
+        display: flex;
+        flex-flow: row nowrap;
+        justify-content: start;
+        align-items: center;
+        gap: .875rem;
+
+        font-size: 1.125rem;
+        font-weight: 600;
+
+        .Mail-logo {
           width: 1.625rem;
           min-height: 1.625rem;
           object-fit: contain;
-          &:hover{
-          transform: scale(110%);
+          transition: all .3s ease;
+
+          &:hover {
+            transform: scale(110%);
           }
         }
       }
@@ -539,33 +679,26 @@ body {
   @media (max-width: 1024px) {
     padding: 5rem 2rem;
 
-    .Contact-wrapper{
+    .Contact-wrapper {
       gap: 2rem;
-
-      .Contact-title{
-      }
-    } 
+    }
   }
 
   @media (max-width: 768px) {
     padding: 4rem 1.25rem;
+    position: static;
+    min-height: 50vh;
 
-    .Contact-wrapper{
-    gap: 1.75rem;
+    .Contact-wrapper {
+      gap: 1.75rem;
 
-      .Contact-title{}
-      .Contact-text{}
-
-      .Contact-info{
+      .Contact-info {
         flex-flow: column nowrap;
         justify-content: start;
         align-items: start;
         gap: 2rem;
         margin: 0.5rem 0 0 0;
-
-        .Contact-mail{
-        }
-      } 
-    }   
+      }
+    }
   }
 }

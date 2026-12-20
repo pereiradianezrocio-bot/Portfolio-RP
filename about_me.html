@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rocio Pereira´s Portfolio</title>
-    <link rel="stylesheet" href="css/about_me.css">
+    <meta name="description" content="Portfolio of Rocío Pereira, UX/UI designer and frontend developer.">
+    <meta name="author" content="Rocío Pereira">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>About me</title>
+    <link rel="stylesheet" href="css/index.css">
+    <script src="js/index.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
@@ -17,7 +21,7 @@
         <div class="Header-logo">
             <a href="index.html" class="Header-a">RP</a>
         </div>
-        <button class="Header-burger">
+        <button class="Header-burguer">
             <span class="Header-line"></span>
             <span class="Header-line"></span>
             <span class="Header-line"></span>
@@ -29,7 +33,7 @@
                     <a href="#" class="Header-link">About me</a>
                 </li>
                 <li class="Header-item">
-                    <a href="projects.html" class="Header-link">Projects</a>
+                    <a href="projects_menu.html" class="Header-link">Projects</a>
                 </li>
                 <li class="Header-item">
                     <a href="contact.html" class="Header-link">Contact</a>
@@ -42,59 +46,60 @@
         <section class="Aboutme">
             <div class="Aboutme-wrapper">
                 <button class="Aboutme-button Aboutme-button--left">
-                    <img src="assets/icons/arrow-left.png" alt="" class="button-img">
+                    <img src="assets/icons/arrow-left.png" alt="black left pointing arrow" class="button-img" loading="lazy">
                 </button>
                 <!-- no se si es asi como se pone la clase, preguntar a Edu -->
                 <div class="Aboutme-notebook">
                     <!-- Portada -->
-                    <div class="Notebook-pages">
-                        <div class="Notebook-page">Portada
-                            <img src="" alt="" class="Notebook-img">
+                    <div class="Notebook-wrapper isVisible">
+                        <div class="Notebook-page">
+                            <img src="#" alt="Portada" class="Notebook-img" loading="lazy">
                         </div>
-                        <div class="Notebook-page">Portada
-                            <img src="" alt="" class="Notebook-img">
+                        <div class="Notebook-page">
+                            <img src="#" alt="Portada" class="Notebook-img" loading="lazy">
                         </div>
                         
                     </div>
                     <!-- Página 1, Presentación y foto -->
-                    <div class="Notebook-pages">
-                        <div class="Notebook-page">Presentación
-                            <img src="" alt="" class="Notebook-img">
+                    <div class="Notebook-wrapper">
+                        <div class="Notebook-page">
+                            <img src="#" alt="Presentación" class="Notebook-img" loading="lazy">
                         </div>
-                        <div class="Notebook-page">Presentación
-                            <img src="" alt="" class="Notebook-img">
+                        <div class="Notebook-page">
+                            <img src="#" alt="Presentación" class="Notebook-img" loading="lazy">
                         </div>
                     </div>
                     <!-- Página 2, Educación -->
-                    <div class="Notebook-pages">
-                        <div class="Notebook-page">Educación
-                            <img src="" alt="" class="Notebook-img">
+                    <div class="Notebook-wrapper">
+                        <div class="Notebook-page">
+                            <img src="#" alt="Educación" class="Notebook-img" loading="lazy">
                         </div>
-                        <div class="Notebook-page">Educación
-                            <img src="" alt="" class="Notebook-img">
+                        <div class="Notebook-page">
+                            <img src="#" alt="Educación" class="Notebook-img" loading="lazy">
                         </div>
                     </div>
                     <!-- Página 3, Stack y algo más -->
-                    <div class="Notebook-pages">
-                        <div class="Notebook-page">Stack
-                            <img src="" alt="" class="Notebook-img">
+                    <div class="Notebook-wrapper">
+                        <div class="Notebook-page">
+                            <img src="#" alt="Stack" class="Notebook-img" loading="lazy">
                         </div>
-                        <div class="Notebook-page">Stack
-                            <img src="" alt="" class="Notebook-img">
+                        <div class="Notebook-page">
+                            <img src="#" alt="Stack" class="Notebook-img" loading="lazy">
                         </div>
                     </div>
                     <!-- Contraportada y enlace a contactos-->
-                    <div class="Notebook-pages">
-                        <div class="Notebook-page">Contraportada
+                    <div class="Notebook-wrapper">
+                        <div class="Notebook-page">
+                            <img src="#" alt="Contraportada" class="Notebook-img" loading="lazy">
                         </div>
-                        <div class="Notebook-page">Contraportada
-                            <img src="" alt="" class="Notebook-img">
+                        <div class="Notebook-page">
+                            <img src="#" alt="Contraportada" class="Notebook-img" loading="lazy">
                         </div>
                         
                     </div>
                 </div>
                 <button class="Aboutme-button Aboutme-button--right">
-                    <img src="assets/icons/arrow-right.png" alt="" class="button-img">
+                    <img src="assets/icons/arrow-right.png" alt="black right pointing arrow" class="button-img">
                 </button>
             </div>
             
@@ -110,24 +115,24 @@
                     <ul class="Contact-socials">
                         <li class="Socials-links">
                             <a href="https://es.linkedin.com/in/roc%C3%ADo-pereira-di%C3%A1nez-779151360?trk=people-guest_people_search-card" class="Socials-item">
-                                <img src="assets/icons/linkedin.png" alt="doodle like linkedin logo" class="Socials-logo">
+                                <img src="assets/icons/linkedin.png" alt="doodle like linkedin logo" class="Socials-logo" loading="lazy">
                             </a>
                         </li>
                         <li class="Socials-links">
                             <a href="https://github.com/pereiradianezrocio-bot" class="Socials-item">
-                                <img src="assets/icons/github.png" alt="doodle like github logo" class="Socials-logo">
+                                <img src="assets/icons/github.png" alt="doodle like github logo" class="Socials-logo" loading="lazy">
                             </a>
                         </li>
                         
                         <li class="Socials-links">
                             <a href="" class="Socials-item">
-                                <img src="assets/icons/cv.png" alt="doodle like page drawing" class="Socials-logo">
+                                <img src="assets/icons/cv.png" alt="doodle like page drawing" class="Socials-logo" loading="lazy">
                             </a>
                         </li>
                     </ul>
                     <div class="Contact-mail">
                         <a href="mailto:pereiradianezrocio@gmail.com" class="Mail-link">
-                            <img src="assets/icons/mail.png" alt="doodle like mail logo" class="Mail-logo">
+                            <img src="assets/icons/mail.png" alt="doodle like mail logo" class="Mail-logo" loading="lazy">
                             <span>pereiradianezrocio@gmail.com</span>
                         </a>
                     </div>

@@ -1,0 +1,539 @@
+
+:root{
+  font-family: "Space Grotesk", sans-serif;
+  scroll-behavior: smooth;
+
+  --color-bg-primary: #ffffff;
+  --color-bg-dark: #000000;
+  --color-bg-btn: #1a1a1a;
+  --color-bg-card: #313030;
+
+  --color-text-main: #000000;
+  --color-text-inverse: #ffffff;
+
+  --color-glass-bg: rgba(255, 255, 255, 0.65);
+
+  /* Añado esto como consejo de Edu y Gemini para que los dvh funcionen en los navegadores que lo soporten únicamente */
+  --full-vh: 100vh;
+}
+
+@supports (min-height: 100dvh) {
+  :root {
+    --full-vh: 100dvh;
+  }
+}
+* , *::before , *::after {
+  margin : 0;
+  padding : 0;
+  border : 0;
+  box-sizing : border-box;
+  vertical-align : baseline;
+}
+*::before , *::after {
+  display : block;
+}
+img , picture , video , iframe , figure , canvas {
+  max-width : 100%;
+  display : block;
+  width : 100%;
+  height : initial;
+  object-fit : cover;
+  object-position : center center;
+}
+a {
+  display : block;
+  text-decoration : none;
+  color : inherit;
+  font :  inherit;
+}
+p a {
+  display : inline;
+}
+li , menu, summary {
+  list-style-type : none;
+}
+ol {
+  counter-reset : revert;
+}
+h1 , h2 , h3 , h4 , h5 , h6 , p , span , a , strong , blockquote , i , b , u , em , pre , code , mark , del {
+  font :  inherit;
+  line-height :  1em;
+  text-decoration :  none;
+  color : inherit;
+  overflow-wrap : break-word;
+  text-wrap : pretty;
+}
+mark {
+  background-color : transparent;
+}
+blockquote::before , blockquote::after , q::before , q::after {
+  content : none;
+}
+form , input , textarea , select , button , label {
+  font :  inherit;
+  hyphens : auto;
+  background-color : transparent;
+  color : inherit;
+  display : block;
+  appearance : none;
+}
+fieldset {
+  border : none;
+}
+::placeholder {
+  color : unset;
+}
+button , label {
+  cursor : pointer;
+}
+table , tr , td , th , tbody , thead , tfoot {
+  border-collapse : collapse;
+  border-spacing : 0;
+  font : inherit;
+}
+svg {
+  width : 100%;
+  height : initial;
+  display : block;
+  fill : currentColor;
+}
+body {
+  min-height : 100vh;
+  line-height : 1.5em;
+  color : inherit;
+  hyphens : auto;
+  font-smooth : always;
+  -webkit-font-smoothing : antialiased;
+  -moz-osx-font-smoothing : grayscale;
+  background-image: url(../assets/backgroundestrellas.png);
+  background-attachment: fixed;
+}
+
+.Header{
+  width: 100%;
+  
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 1.25rem;
+  position: fixed;
+  z-index: 10;
+  
+  .Header-logo{
+    width: 2.25rem;
+    min-height: 3.125rem;
+    max-width: 3.125rem;
+    transition: all .5s ease;
+    
+    .Header-a{
+      font-family: "Just Me Again Down Here", cursive;
+      font-size: 30px;
+    }
+  }
+  .Header-logo:hover{
+      transform: scale(110%);
+    }
+  
+  .Header-nav{
+    .Header-menu{
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 2.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+
+      .Header-item{
+        
+        .Header-link{
+          transition: all .5s ease;
+        }
+      }
+
+    .Header-link:hover{
+      transform: scale(110%);
+    }
+  }
+  }
+
+  .Header-burguer{
+    width: 1.5625rem;
+    display: none;
+    flex-flow: column nowrap;
+    justify-content: center;
+    gap: .3125rem;
+
+
+
+    .Header-line{
+      width: 1.5625rem;
+      min-height: .125rem;
+      background-color: var(--color-text-main);
+    }
+    
+  }
+}
+
+.Header.isLight{
+  color: var(--color-text-inverse);
+
+  .Header-burguer{
+    .Header-line{
+      background-color: var(--color-text-inverse);
+    }
+  }
+}
+@media (max-width: 768px){
+  .Header{
+    .Header-nav{
+      width: 100%;
+      min-height: 100dvh;
+      background: var(--color-glass-bg);
+      backdrop-filter: blur(15px);
+
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 11;
+
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    .Header-nav.isActive{
+      display: flex;
+    } 
+    .Header-nav{
+      .Header-menu{
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+
+        .Header-item{
+          .Header-link{
+            font-size: 1.75rem;
+            font-weight: 600;
+          }
+      }
+    }
+    }
+    
+    
+  
+    .Header-burguer{
+      display: flex;
+      justify-content: end;
+      position: relative;
+      z-index: 12;
+    }
+  }
+}
+
+
+.Projects{
+  width: 100%;
+  min-height: var(--full-vh);
+  max-width: 65rem;
+  padding:  2rem 12rem 2rem;
+  overflow-x: clip;
+  margin: 0 auto;
+
+  display: flex;
+  flex-flow: column nowrap;
+
+  position: sticky;
+  top: 4rem;
+  z-index: 1;
+
+  gap: 1.5rem;
+
+  .Projects-title{
+    margin: 0 0 4rem 0;
+
+    font-size: 5rem;
+    font-weight: 700;
+  }
+
+  .Projects-wrapper{
+      width: 100%;
+      min-height: 15.625rem;
+      gap: 1.25rem;
+
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+    
+      .Projects-columns{
+          position: relative;
+          border-radius: 8px;
+          transition: all 0.35s ease, box-shadow 0.35s ease;
+
+          .Projects-img{
+              width: 100%;
+              background-color: var(--color-bg-card);
+              padding: .3125rem;
+              border-radius: 8px;
+              display: block;
+              aspect-ratio: 3/2;
+
+          }
+
+
+          .Projects-overlay{
+              width: 100%;
+              min-height: 100%;
+              background-color: var(--color-bg-dark);
+              padding: 1.25rem;
+              border-radius: 8px;
+
+              display: flex;
+              flex-flow: row nowrap;
+              justify-content: space-between;
+              align-items: end;
+
+              position: absolute;
+              top: 0;
+              left: 0;
+
+              color: var(--color-text-inverse);
+              opacity: 0%;
+              pointer-events: none;
+              transition: all .5s ease;
+
+              .Projects-h2{
+                font-size: 2rem;
+                font-weight: 600; 
+              }
+              .Projects-arrow{
+                width: 2rem;
+                min-height: 2rem;
+                object-fit: contain;
+                transition: all .3s ease;
+              }
+          }
+          &:hover {
+            transform: translateY(-8px);
+            .Projects-img{
+              filter: blur(1.5px);
+            }
+            .Projects-overlay{
+              opacity: 70%;
+              pointer-events: auto;  
+            }
+          }
+          /* & hace referencia a la etiqueta madre, por eso va dentro, en este caso es projects-columns, sino, tendriamos que ponerlo fuera de la etiqueta y escribirlo */
+          
+      }
+    }
+    
+  .Projects-more{
+    width: 100%;
+    margin: 2rem 0 0 0;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: start;
+
+    .Projects-link{
+      padding: 0.85rem 2.2rem;
+      background-color: var(--color-bg-btn);
+      color: var(--color-text-inverse);
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      border: 2px solid var(--color-bg-dark);
+      transition: all 0.3s ease;
+    }
+    .Projects-link:hover {
+      background-color: var(--color-bg-primary);
+      color: var(--color-text-main);
+      transform: translateY(-0.25rem);
+    }
+  }
+  
+  @media (max-width: 1024px) {
+    padding: 3rem 2rem;
+
+    .Projects-wrapper{
+      gap: 1rem;
+
+      .Projects-columns{
+        .Projects-overlay{
+          padding: 1rem;
+          gap: 0.75rem;
+          .Projects-h3{
+            font-size: 2.25rem;
+          }
+          .Projects-arrow{
+            width: 2.25rem;
+            min-height: 2.25rem;
+          }
+        }
+      }
+    }
+    
+  }
+
+  @media (max-width: 768px) {
+    padding: 5rem 1.25rem 4rem 1.25rem;
+    position: static;
+
+    .Projects-title{
+      font-size: 2.75rem;
+      margin: 0 0 1rem 0;
+    }
+
+    .Projects-wrapper{
+      grid-template-columns: 1fr;
+
+      .Projects-columns{
+        .Projects-overlay{
+          padding: 1rem;
+          gap: 0.75rem;
+          opacity: 70%;
+          pointer-events: auto;
+
+          .Projects-h3{
+            font-size: 1.25rem;
+          }
+          
+          .Projects-arrow{
+            width: 1.75rem;
+            min-height: 1.75rem;
+          }
+
+          
+        }
+      }
+    }
+  }
+}
+
+.Contact{
+  width: 100%;
+  min-height: var(--full-vh);
+  background-color: var(--color-bg-dark);
+  padding: 6rem 4rem;
+
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
+
+  position: sticky;
+  top: 0;
+  z-index: 2;
+
+  .Contact-wrapper{
+    width: 100%;
+    max-width: 75rem;
+
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: start;
+    gap: 2.5rem;
+
+
+    .Contact-title{
+      font-size: 5rem;
+      font-weight: 700;
+      color: var(--color-text-inverse);
+    }
+    .Contact-text{
+      font-size: 1.5rem;
+      line-height: 1.4;
+      color: var(--color-text-inverse);
+    }
+    .Contact-info{
+      width: 100%;
+      margin: 1.5rem 0 0 0;
+
+      display: flex;
+      flex-flow: row nowrap;
+      justify-content: space-between;
+      align-items: center;
+      gap:2rem;
+
+
+      .Contact-socials{
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 1.5rem;
+
+        .Socials-links{
+          transition: all .3s ease;
+          .Socials-logo{
+            width: 1.75rem;
+            min-height: 1.75rem;
+            object-fit: contain;
+          }
+          &:hover{
+            transform: scale(110%);
+          }
+        }
+      }
+      
+      
+    }
+      .Contact-mail{
+
+        color: var(--color-text-inverse);
+    
+        .Mail-link{
+          display: flex;
+          flex-flow: row nowrap;
+          justify-content: start;
+          align-items: center;
+          gap: .875rem;
+
+          font-size: 1.125rem;
+          font-weight: 600;
+          .Mail-logo{ 
+          width: 1.625rem;
+          min-height: 1.625rem;
+          object-fit: contain;
+          transition: all .3s ease;
+          &:hover{
+          transform: scale(110%);
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 1024px) {
+    padding: 5rem 2rem;
+
+    .Contact-wrapper{
+      gap: 2rem;
+
+      .Contact-title{
+      }
+    } 
+  }
+
+  @media (max-width: 768px) {
+    padding: 4rem 1.25rem;
+    min-height: 50vh;
+
+    .Contact-wrapper{
+    gap: 1.75rem;
+
+      .Contact-title{}
+      .Contact-text{}
+
+      .Contact-info{
+        flex-flow: column nowrap;
+        justify-content: start;
+        align-items: start;
+        gap: 2rem;
+        margin: 0.5rem 0 0 0;
+
+        .Contact-mail{
+        }
+      } 
+    }   
+  }
+}

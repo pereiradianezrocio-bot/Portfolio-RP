@@ -1,7 +1,26 @@
 
 :root{
-    font-family: "Space Grotesk", sans-serif;
-    scroll-behavior: smooth;
+  font-family: "Space Grotesk", sans-serif;
+  scroll-behavior: smooth;
+
+  --color-bg-primary: #ffffff;
+  --color-bg-dark: #000000;
+  --color-bg-btn: #1a1a1a;
+  --color-bg-card: #313030;
+
+  --color-text-main: #000000;
+  --color-text-inverse: #ffffff;
+
+  --color-glass-bg: rgba(255, 255, 255, 0.65);
+
+  /* Añado esto como consejo de Edu con ayuda de gemini para que los dvh funcionen en los navegadores que lo soporten únicamente */
+  --full-vh: 100vh;
+}
+
+@supports (min-height: 100dvh) {
+  :root {
+    --full-vh: 100dvh;
+  }
 }
 * , *::before , *::after {
   margin : 0;
@@ -102,17 +121,20 @@ body {
   position: fixed;
   z-index: 10;
   
-  
   .Header-logo{
-      /* En este creo que con JV quiero que cada vez que se haga clic suba arriba de la pagina */
-      width: 2.25rem;
-      min-height: 3.125rem;
-      max-width: 3.125rem;
-      .Header-a{
-        font-family: "Just Me Again Down Here", cursive;
-        font-size: 30px;
-      }
+    width: 2.25rem;
+    min-height: 3.125rem;
+    max-width: 3.125rem;
+    transition: all .5s ease;
+    
+    .Header-a{
+      font-family: "Just Me Again Down Here", cursive;
+      font-size: 30px;
+    }
   }
+  .Header-logo:hover{
+      transform: scale(110%);
+    }
   
   .Header-nav{
     .Header-menu{
@@ -147,9 +169,19 @@ body {
     .Header-line{
       width: 1.5625rem;
       min-height: .125rem;
-      background-color: black;
+      background-color: var(--color-text-main);
     }
     
+  }
+}
+
+.Header.isLight{
+  color: var(--color-text-inverse);
+
+  .Header-burguer{
+    .Header-line{
+      background-color: var(--color-text-inverse);
+    }
   }
 }
 @media (max-width: 768px){
@@ -157,7 +189,7 @@ body {
     .Header-nav{
       width: 100%;
       min-height: 100dvh;
-      background: (255, 255, 255, 0.65);
+      background: var(--color-glass-bg);
       backdrop-filter: blur(15px);
 
       position: fixed;
@@ -189,6 +221,7 @@ body {
     }
     }
     
+    
   
     .Header-burguer{
       display: flex;
@@ -201,8 +234,8 @@ body {
 
 .Hero{
   width: 100%;
-  background-color: white;
-  min-height: 100dvh;
+  background-color: var(--color-bg-primary);
+  min-height: var(--full-vh);
   /* dvh, porque es como vh pero en algunos navegadores se adapta para no consumir espacio que no le "pertenece" a la altura como la barra del navegador */
   padding: 6rem 4rem;
   /* Estas medidas de padding, segun gemini, son los aproximados en los que se suelen poner los padding a nivel de diseño editorial */
@@ -308,7 +341,7 @@ body {
     
   }
 }
-/* Solución propuesta por Edu: crear un pseudoelemento :before pegado justo debajo del Hero para hacer un degradado con el fondo de estrellas */
+/* Solución propuesta por Edu y respaldada con gemini: crear un pseudoelemento :before pegado justo debajo del Hero para hacer un degradado con el fondo de estrellas */
 .Hero::before {
   content: ''; /* Obligatorio en ::before y ::after para que el navegador dibuje el elemento; se deja vacío porque solo queremos una caja visual sin texto */
   display: block; /* Convierte el pseudoelemento en bloque para poder darle ancho y alto */
@@ -322,7 +355,7 @@ body {
 
 .Aboutme{
   width: 100%;
-  min-height: 100dvh;
+  min-height: var(--full-vh);
   /* dvh: para ocupar siempre el alto del monitor y que no ocupe mas espacio del que deberia */
   padding: 6rem 4rem;
   display: flex;
@@ -347,6 +380,7 @@ body {
       width: 3.125rem;
       min-height: 3.125rem;
       flex-shrink: 0;
+      transition: all .5s ease;
       /* Flex-shrink 0 evita que el notebook aplaste a los buttons para ajustarse a la pantalla, mirar apuntes */
     }
     .Aboutme-button:hover{
@@ -358,20 +392,18 @@ body {
       min-height: 35rem;
 
       border-radius: 50px;
-      /* background: #e0e0e0;
-      box-shadow:  20px 20px 60px #bebebe,
-             -20px -20px 60px #ffffff; */
 
       position: relative;
+
       .Notebook-wrapper{
         width: 100%;
         min-height: 100%;
-        background-color: black;
+        background-color: var(--color-bg-card);
         padding: 0.75rem;
 
         display: flex;
         flex-flow: row nowrap;
-        border: 1px solid white;
+        border: 1px solid var(--color-text-inverse);
 
         position: absolute;
         top: 0;
@@ -384,8 +416,8 @@ body {
         .Notebook-page{
           width: 50%;
           min-height: 100%;
-          background-color: white;
-          border: 1px solid black;
+          background-color: var(--color-bg-primary);
+          border: 1px solid var(--color-bg-card);
           object-fit: contain;
           overflow: hidden;
 
@@ -467,7 +499,7 @@ body {
 .Projects{
   width: 100%;
   max-width: 65rem;
-  padding: 1rem 2rem 6rem 2rem;
+  padding: 6rem 2rem 8rem 2rem;
   overflow-x: clip;
   margin: 0 auto;
 
@@ -477,6 +509,8 @@ body {
   position: sticky;
   top: 4rem;
   z-index: 1;
+
+  gap: 1.5rem;
 
   .Projects-title{
     margin: 0 0 1.25rem 0;
@@ -500,10 +534,11 @@ body {
 
           .Projects-img{
               width: 100%;
-              background-color: #313030;
+              background-color: var(--color-bg-card);
               padding: .3125rem;
               border-radius: 8px;
               display: block;
+              aspect-ratio: 3/2;
 
           }
 
@@ -511,7 +546,7 @@ body {
           .Projects-overlay{
               width: 100%;
               min-height: 100%;
-              background-color: black;
+              background-color: var(--color-bg-dark);
               padding: 1.25rem;
               border-radius: 8px;
 
@@ -520,20 +555,17 @@ body {
               justify-content: space-between;
               align-items: end;
 
-              /* este flex se le aplica al texto en h3, para que se coloque donde queramos, aunque no tenga una etiqueta como tal */
-
               position: absolute;
               top: 0;
               left: 0;
-              /* top 0 y left 0 para anclar bien la etiqueta por arriba y la izquierda */
 
-              color: white;
+              color: var(--color-text-inverse);
               opacity: 0%;
               pointer-events: none;
               transition: all .5s ease;
 
               .Projects-h3{
-                font-size: 3.75rem;
+                font-size: 2.5rem;
                 font-weight: 600; 
               }
               .Projects-arrow{
@@ -545,6 +577,9 @@ body {
           }
           &:hover {
             transform: translateY(-8px);
+            .Projects-img{
+              filter: blur(1.5px);
+            }
             .Projects-overlay{
               opacity: 70%;
               pointer-events: auto;  
@@ -564,17 +599,17 @@ body {
 
     .Projects-link{
       padding: 0.85rem 2.2rem;
-      background-color: #1a1a1a;
-      color: white;
+      background-color: var(--color-bg-btn);
+      color: var(--color-text-inverse);
       font-size: 1rem;
       font-weight: 600;
       border-radius: 50px;
-      border: 2px solid black;
+      border: 2px solid var(--color-bg-dark);
       transition: all 0.3s ease;
     }
     .Projects-link:hover {
-      background-color: white;
-      color: black;
+      background-color: var(--color-bg-primary);
+      color: var(--color-text-main);
       transform: translateY(-0.25rem);
     }
   }
@@ -639,8 +674,8 @@ body {
 
 .Contact{
   width: 100%;
-  min-height: 100dvh;
-  background-color: black;
+  min-height: var(--full-vh);
+  background-color: var(--color-bg-dark);
   padding: 6rem 4rem;
 
   display: flex;
@@ -666,12 +701,12 @@ body {
     .Contact-title{
       font-size: 5rem;
       font-weight: 700;
-      color: white;
+      color: var(--color-text-inverse);
     }
     .Contact-text{
       font-size: 1.5rem;
       line-height: 1.4;
-      color: white;
+      color: var(--color-text-inverse);
     }
     .Contact-info{
       width: 100%;
@@ -690,6 +725,7 @@ body {
         gap: 1.5rem;
 
         .Socials-links{
+          transition: all .3s ease;
           .Socials-logo{
             width: 1.75rem;
             min-height: 1.75rem;
@@ -705,7 +741,7 @@ body {
     }
       .Contact-mail{
 
-        color: white;
+        color: var(--color-text-inverse);
     
         .Mail-link{
           display: flex;
@@ -720,6 +756,7 @@ body {
           width: 1.625rem;
           min-height: 1.625rem;
           object-fit: contain;
+          transition: all .3s ease;
           &:hover{
           transform: scale(110%);
           }
@@ -733,20 +770,15 @@ body {
 
     .Contact-wrapper{
       gap: 2rem;
-
-      .Contact-title{
-      }
     } 
   }
 
   @media (max-width: 768px) {
     padding: 4rem 1.25rem;
+    min-height: 50vh;
 
     .Contact-wrapper{
     gap: 1.75rem;
-
-      .Contact-title{}
-      .Contact-text{}
 
       .Contact-info{
         flex-flow: column nowrap;
@@ -754,9 +786,6 @@ body {
         align-items: start;
         gap: 2rem;
         margin: 0.5rem 0 0 0;
-
-        .Contact-mail{
-        }
       } 
     }   
   }
